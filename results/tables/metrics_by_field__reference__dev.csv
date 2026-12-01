@@ -1,0 +1,37 @@
+method,dataset,field,evaluated,present_refs,excluded,tp,fp,fn,precision,recall,f1,exact_match,needs_review
+regex,invoice_images,supplier,991,991,0,0,991,991,0.0,0.0,0.0,0.0,0
+regex,invoice_images,invoice_date,991,991,0,619,372,372,0.6246,0.6246,0.6246,0.6246,0
+regex,invoice_images,invoice_number,991,991,0,991,0,0,1.0,1.0,1.0,1.0,0
+regex,invoice_images,amount_ht,991,991,0,0,991,991,0.0,0.0,0.0,0.0,0
+regex,invoice_images,amount_ttc,991,991,0,0,991,991,0.0,0.0,0.0,0.0,0
+regex,invoice_images,supplier (approx. ≥0.9),991,991,0,0,991,991,0.0,0.0,0.0,0.0,0
+regex,sroie,supplier,501,501,0,299,202,202,0.5968,0.5968,0.5968,0.5968,0
+regex,sroie,invoice_date,501,501,0,496,3,5,0.994,0.99,0.992,0.99,0
+regex,sroie,invoice_number,0,0,501,0,0,0,0.0,0.0,0.0,0.0,0
+regex,sroie,amount_ht,0,0,501,0,0,0,0.0,0.0,0.0,0.0,0
+regex,sroie,amount_ttc,500,500,1,212,200,288,0.5146,0.424,0.4649,0.424,0
+regex,sroie,supplier (approx. ≥0.9),501,501,0,307,194,194,0.6128,0.6128,0.6128,0.6128,0
+regex_lev,invoice_images,supplier,991,991,0,0,991,991,0.0,0.0,0.0,0.0,0
+regex_lev,invoice_images,invoice_date,991,991,0,619,372,372,0.6246,0.6246,0.6246,0.6246,0
+regex_lev,invoice_images,invoice_number,991,991,0,991,0,0,1.0,1.0,1.0,1.0,0
+regex_lev,invoice_images,amount_ht,991,991,0,0,991,991,0.0,0.0,0.0,0.0,0
+regex_lev,invoice_images,amount_ttc,991,991,0,0,991,991,0.0,0.0,0.0,0.0,0
+regex_lev,invoice_images,supplier (approx. ≥0.9),991,991,0,0,991,991,0.0,0.0,0.0,0.0,0
+regex_lev,sroie,supplier,501,501,0,299,202,202,0.5968,0.5968,0.5968,0.5968,0
+regex_lev,sroie,invoice_date,501,501,0,496,3,5,0.994,0.99,0.992,0.99,0
+regex_lev,sroie,invoice_number,0,0,501,0,0,0,0.0,0.0,0.0,0.0,0
+regex_lev,sroie,amount_ht,0,0,501,0,0,0,0.0,0.0,0.0,0.0,0
+regex_lev,sroie,amount_ttc,500,500,1,212,201,288,0.5133,0.424,0.4644,0.424,0
+regex_lev,sroie,supplier (approx. ≥0.9),501,501,0,307,194,194,0.6128,0.6128,0.6128,0.6128,0
+hybrid,invoice_images,supplier,991,991,0,970,21,21,0.9788,0.9788,0.9788,0.9788,19
+hybrid,invoice_images,invoice_date,991,991,0,991,0,0,1.0,1.0,1.0,1.0,0
+hybrid,invoice_images,invoice_number,991,991,0,991,0,0,1.0,1.0,1.0,1.0,0
+hybrid,invoice_images,amount_ht,991,991,0,962,29,29,0.9707,0.9707,0.9707,0.9707,0
+hybrid,invoice_images,amount_ttc,991,991,0,969,22,22,0.9778,0.9778,0.9778,0.9778,0
+hybrid,invoice_images,supplier (approx. ≥0.9),991,991,0,970,21,21,0.9788,0.9788,0.9788,0.9788,19
+hybrid,sroie,supplier,501,501,0,365,136,136,0.7285,0.7285,0.7285,0.7285,0
+hybrid,sroie,invoice_date,501,501,0,497,2,4,0.996,0.992,0.994,0.992,1
+hybrid,sroie,invoice_number,0,0,501,0,0,0,0.0,0.0,0.0,0.0,7
+hybrid,sroie,amount_ht,0,0,501,0,0,0,0.0,0.0,0.0,0.0,1
+hybrid,sroie,amount_ttc,500,500,1,405,68,95,0.8562,0.81,0.8325,0.81,88
+hybrid,sroie,supplier (approx. ≥0.9),501,501,0,377,124,124,0.7525,0.7525,0.7525,0.7525,0

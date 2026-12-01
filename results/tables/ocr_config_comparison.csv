@@ -1,0 +1,11 @@
+config,dataset,n,errors,cer,wer,mean_tesseract_conf,mean_seconds
+none,sroie,30,0,0.1794,0.4114,72.87,0.994
+none,invoice_images,30,0,,,93.51,1.245
+gray,sroie,30,0,0.1801,0.4121,73.02,0.776
+gray,invoice_images,30,0,,,93.51,1.01
+otsu,sroie,30,0,0.4755,0.7114,55.82,0.648
+otsu,invoice_images,30,0,,,92.79,1.011
+adaptive,sroie,30,0,0.4122,0.6904,57.27,0.822
+adaptive,invoice_images,30,0,,,90.38,1.008
+full,sroie,30,0,0.2158,0.5193,67.26,0.932
+full,invoice_images,30,0,,,93.52,1.075

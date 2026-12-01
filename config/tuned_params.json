@@ -1,0 +1,6 @@
+{
+ "levenshtein_threshold": 0.8,
+ "tuned_on": "dev",
+ "source": "ocr_gray",
+ "criterion": "moyenne des micro-F1 de B et C (2 datasets), \u00e9galit\u00e9 \u2192 seuil le plus strict"
+}

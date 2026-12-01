@@ -1,0 +1,117 @@
+{
+  "document_id": "data/raw/invoice_images/batch_1/batch_1/batch1_1/batch1-0001.jpg",
+  "method": "hybrid",
+  "supplier": {
+    "value": "Andrews, Kirby and Valdez",
+    "raw_value": "Andrews, Kirby and Valdez",
+    "status": "extracted",
+    "method": "hybrid",
+    "evidence": "Andrews, Kirby and Valdez Becker Ltd",
+    "line_index": 3,
+    "score": 4.0,
+    "label": {
+      "expected": "seller",
+      "observed": "seller",
+      "distance": 0,
+      "similarity": 1.0
+    },
+    "alternatives": [],
+    "reasons": [
+      "libellé « seller » suivi de « client » : colonnes entrelacées",
+      "1er nom de société reconnu par la grammaire COMPANY_NAME_PATTERN"
+    ]
+  },
+  "invoice_date": {
+    "value": "2013-04-13",
+    "raw_value": "04/13/2013",
+    "status": "extracted",
+    "method": "hybrid",
+    "evidence": "Date of issue: 04/13/2013",
+    "line_index": 1,
+    "score": 5.785,
+    "label": {
+      "expected": "date of issue",
+      "observed": "date of issue",
+      "distance": 0,
+      "similarity": 1.0
+    },
+    "alternatives": [
+      {
+        "value": "2016-04-08",
+        "score": 1.809,
+        "evidence": "WINDOWS 10 4/8/16GB RAM"
+      }
+    ],
+    "reasons": [
+      "libellé « date of issue » (exact, same_line) : +4.80"
+    ]
+  },
+  "invoice_number": {
+    "value": "51109338",
+    "raw_value": "51109338",
+    "status": "extracted",
+    "method": "hybrid",
+    "evidence": "Invoice no: 51109338",
+    "line_index": 0,
+    "score": 6.9,
+    "label": {
+      "expected": "invoice no",
+      "observed": "invoice no",
+      "distance": 0,
+      "similarity": 1.0
+    },
+    "alternatives": [],
+    "reasons": [
+      "libellé « invoice no » (same_line) : +6.90"
+    ]
+  },
+  "amount_ttc": {
+    "value": "6204.19",
+    "raw_value": "6 204,19",
+    "status": "extracted",
+    "method": "hybrid",
+    "evidence": "10% 5 640,17 564,02 6 204,19",
+    "line_index": 32,
+    "score": 7.071,
+    "label": {
+      "expected": "gross worth",
+      "observed": "gross worth",
+      "distance": 0,
+      "similarity": 1.0
+    },
+    "alternatives": [
+      {
+        "value": "5640.17",
+        "score": 1.485,
+        "evidence": "Total $5 640,17 $ 564,02 $ 6 204,19"
+      },
+      {
+        "value": "564.02",
+        "score": 1.071,
+        "evidence": "10% 5 640,17 564,02 6 204,19"
+      }
+    ],
+    "reasons": [
+      "libellé « gross worth » (exact, previous_line) : +2.60",
+      "colonne « gross worth » du tableau : +4"
+    ]
+  },
+  "amount_ht": {
+    "value": "5640.17",
+    "raw_value": "5 640,17",
+    "status": "extracted",
+    "method": "hybrid",
+    "evidence": "10% 5 640,17 564,02 6 204,19",
+    "line_index": 32,
+    "score": 4.0,
+    "label": null,
+    "alternatives": [],
+    "reasons": [
+      "colonne « net worth » du tableau : +4"
+    ]
+  },
+  "tax_amount": "564.02",
+  "currency": "USD",
+  "warnings": [],
+  "processing_time": 0.55163
+}

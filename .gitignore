@@ -1,0 +1,29 @@
+# Environnements et caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Données (téléchargées et régénérées par les scripts)
+data/raw/
+data/extracted/
+data/processed/
+data/annotations/
+
+# Sorties volumineuses ou régénérables
+results/predictions/
+results/errors/
+results/logs/
+
+# Secrets et fichiers locaux
+.env
+kaggle.json
+.streamlit/secrets.toml
+
+# Système / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

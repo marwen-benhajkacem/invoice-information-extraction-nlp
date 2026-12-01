@@ -1,0 +1,4 @@
+dataset,files,images,readable_images,formats
+sroie,2919,973,973,"{"".txt"": 1946, "".jpg"": 973}"
+invoice_images,8184,8181,8181,"{"".jpg"": 8181, "".csv"": 3}"
+invoice_images (batch_1 annoté),1489,1489,1413,76 images sans ligne CSV

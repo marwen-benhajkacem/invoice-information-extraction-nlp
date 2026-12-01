@@ -1,0 +1,13 @@
+method,dataset,field,evaluated,present_refs,excluded,tp,fp,fn,precision,recall,f1,exact_match,needs_review
+hybrid__norows,invoice_images,supplier,211,211,0,204,7,7,0.9668,0.9668,0.9668,0.9668,6
+hybrid__norows,invoice_images,invoice_date,211,211,0,211,0,0,1.0,1.0,1.0,1.0,0
+hybrid__norows,invoice_images,invoice_number,211,211,0,211,0,0,1.0,1.0,1.0,1.0,0
+hybrid__norows,invoice_images,amount_ht,211,211,0,203,8,8,0.9621,0.9621,0.9621,0.9621,0
+hybrid__norows,invoice_images,amount_ttc,211,211,0,204,7,7,0.9668,0.9668,0.9668,0.9668,0
+hybrid__norows,invoice_images,supplier (approx. ≥0.9),211,211,0,204,7,7,0.9668,0.9668,0.9668,0.9668,6
+hybrid__norows,sroie,supplier,347,347,0,261,86,86,0.7522,0.7522,0.7522,0.7522,0
+hybrid__norows,sroie,invoice_date,347,347,0,344,3,3,0.9914,0.9914,0.9914,0.9914,1
+hybrid__norows,sroie,invoice_number,0,0,347,0,0,0,0.0,0.0,0.0,0.0,0
+hybrid__norows,sroie,amount_ht,0,0,347,0,0,0,0.0,0.0,0.0,0.0,1
+hybrid__norows,sroie,amount_ttc,347,347,0,173,54,174,0.7621,0.4986,0.6028,0.4986,35
+hybrid__norows,sroie,supplier (approx. ≥0.9),347,347,0,267,80,80,0.7695,0.7695,0.7695,0.7695,0

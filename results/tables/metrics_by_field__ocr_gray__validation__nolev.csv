@@ -1,0 +1,13 @@
+method,dataset,field,evaluated,present_refs,excluded,tp,fp,fn,precision,recall,f1,exact_match,needs_review
+hybrid__nolev,invoice_images,supplier,212,212,0,212,0,0,1.0,1.0,1.0,1.0,0
+hybrid__nolev,invoice_images,invoice_date,212,212,0,212,0,0,1.0,1.0,1.0,1.0,0
+hybrid__nolev,invoice_images,invoice_number,212,212,0,212,0,0,1.0,1.0,1.0,1.0,0
+hybrid__nolev,invoice_images,amount_ht,212,212,0,205,7,7,0.967,0.967,0.967,0.967,0
+hybrid__nolev,invoice_images,amount_ttc,212,212,0,199,13,13,0.9387,0.9387,0.9387,0.9387,0
+hybrid__nolev,invoice_images,supplier (approx. ≥0.9),212,212,0,212,0,0,1.0,1.0,1.0,1.0,0
+hybrid__nolev,sroie,supplier,125,125,0,50,71,75,0.4132,0.4,0.4065,0.4,1
+hybrid__nolev,sroie,invoice_date,125,125,0,83,8,42,0.9121,0.664,0.7685,0.664,1
+hybrid__nolev,sroie,invoice_number,0,0,125,0,0,0,0.0,0.0,0.0,0.0,0
+hybrid__nolev,sroie,amount_ht,0,0,125,0,0,0,0.0,0.0,0.0,0.0,0
+hybrid__nolev,sroie,amount_ttc,125,125,0,52,35,73,0.5977,0.416,0.4906,0.416,11
+hybrid__nolev,sroie,supplier (approx. ≥0.9),125,125,0,74,47,51,0.6116,0.592,0.6016,0.592,1

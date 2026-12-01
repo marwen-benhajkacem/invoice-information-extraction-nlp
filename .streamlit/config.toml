@@ -1,0 +1,23 @@
+# Thème « établi de lecture des reçus » (voir interface/theme.py pour le reste du style).
+[theme]
+base = "light"
+primaryColor = "#4B3BB5"            # violet carbone : boutons, sélection
+backgroundColor = "#F4F6F3"         # papier froid
+secondaryBackgroundColor = "#E8EEEB"
+textColor = "#1D2724"
+borderColor = "#DCE3DE"
+baseRadius = "0.6rem"
+
+[theme.sidebar]
+backgroundColor = "#0F3D3E"         # encre bleu-vert
+textColor = "#E6F0ED"
+secondaryBackgroundColor = "#174A4B"
+
+[server]
+maxUploadSize = 20                  # Mo, cohérent avec src/document_reader.MAX_FILE_BYTES
+
+[client]
+showSidebarNavigation = true
+
+[browser]
+gatherUsageStats = false            # aucune statistique d'usage envoyée

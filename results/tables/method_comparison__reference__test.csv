@@ -1,0 +1,7 @@
+method,dataset,n_docs,evaluated_fields,micro_precision,micro_recall,micro_f1,macro_f1,docs_all_correct,docs_evaluated,mean_time_ms
+regex,invoice_images,211,"supplier,invoice_date,invoice_number,amount_ht,amount_ttc",0.3213,0.3213,0.3213,0.3213,0,211,2.292
+regex,sroie,347,"supplier,invoice_date,amount_ttc",0.7041,0.6628,0.6828,0.6756,89,347,1.881
+regex_lev,invoice_images,211,"supplier,invoice_date,invoice_number,amount_ht,amount_ttc",0.3213,0.3213,0.3213,0.3213,0,211,59.125
+regex_lev,sroie,347,"supplier,invoice_date,amount_ttc",0.7041,0.6628,0.6828,0.6756,89,347,33.124
+hybrid,invoice_images,211,"supplier,invoice_date,invoice_number,amount_ht,amount_ttc",0.9791,0.9791,0.9791,0.9791,195,211,65.123
+hybrid,sroie,347,"supplier,invoice_date,amount_ttc",0.8696,0.8453,0.8573,0.8569,212,347,39.322

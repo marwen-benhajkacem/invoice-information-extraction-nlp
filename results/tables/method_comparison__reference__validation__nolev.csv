@@ -1,0 +1,3 @@
+method,dataset,n_docs,evaluated_fields,micro_precision,micro_recall,micro_f1,macro_f1,docs_all_correct,docs_evaluated,mean_time_ms
+hybrid__nolev,invoice_images,212,"supplier,invoice_date,invoice_number,amount_ht,amount_ttc",0.9821,0.9821,0.9821,0.9821,199,212,59.334
+hybrid__nolev,sroie,125,"supplier,invoice_date,amount_ttc",0.842,0.824,0.8329,0.8318,65,125,38.461

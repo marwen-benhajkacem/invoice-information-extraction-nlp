@@ -1,0 +1,6 @@
+dataset,field,ocr_probable,regles_contexte
+sroie,supplier,109,86
+sroie,invoice_date,106,2
+sroie,amount_ttc,98,64
+invoice_images,amount_ht,0,6
+invoice_images,amount_ttc,2,5

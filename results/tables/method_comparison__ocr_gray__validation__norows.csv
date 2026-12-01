@@ -1,0 +1,3 @@
+method,dataset,n_docs,evaluated_fields,micro_precision,micro_recall,micro_f1,macro_f1,docs_all_correct,docs_evaluated,mean_time_ms
+hybrid__norows,invoice_images,212,"supplier,invoice_date,invoice_number,amount_ht,amount_ttc",0.7941,0.6585,0.72,0.6796,29,212,42.3
+hybrid__norows,sroie,125,"supplier,invoice_date,amount_ttc",0.6254,0.512,0.563,0.5708,24,125,37.044

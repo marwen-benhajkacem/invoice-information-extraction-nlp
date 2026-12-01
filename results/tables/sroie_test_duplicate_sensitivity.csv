@@ -1,0 +1,7 @@
+source,method,micro_f1_all_347,micro_f1_without_duplicates,n_excluded
+reference,regex,0.6828,0.6801,7
+reference,regex_lev,0.6828,0.6801,7
+reference,hybrid,0.8573,0.8583,7
+ocr_gray,regex,0.4732,0.4732,7
+ocr_gray,regex_lev,0.4689,0.4698,7
+ocr_gray,hybrid,0.6121,0.6146,7

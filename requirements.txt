@@ -1,0 +1,15 @@
+# Versions réellement installées et testées (Ubuntu 26.04 / WSL, Python 3.14.4, 2026-11-27).
+# Le moteur OCR Tesseract s'installe à part : sudo apt install tesseract-ocr tesseract-ocr-eng
+pandas==3.1.1                    # tableaux de résultats, application
+numpy==2.5.5                     # images (matrices de pixels)
+opencv-python-headless==5.1.0.95 # prétraitement d'image (sans interface graphique)
+Pillow==13.0.0                   # lecture des dimensions d'images (exploration)
+pytesseract==0.3.13              # appel de Tesseract depuis Python
+rapidfuzz==3.14.6                # Levenshtein optimisé (même distance que src/levenshtein.py)
+PyMuPDF==2.2                     # lecture des PDF (texte direct ou rendu en image)
+streamlit==1.67.0                # application web locale
+matplotlib==3.11.2               # graphiques
+openpyxl==3.1.5                  # export Excel dans l'application
+pytest==9.2.0                    # tests
+# Optionnel : téléchargement Kaggle authentifié (le téléchargement anonyme suffit en général)
+# kaggle

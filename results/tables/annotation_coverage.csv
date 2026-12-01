@@ -1,0 +1,11 @@
+dataset,field,present,absent,not_annotated,illegible,ambiguous
+invoice_images,supplier,1413,0,0,0,0
+invoice_images,invoice_date,1413,0,0,0,0
+invoice_images,invoice_number,1413,0,0,0,0
+invoice_images,amount_ht,1413,0,0,0,0
+invoice_images,amount_ttc,1413,0,0,0,0
+sroie,supplier,973,0,0,0,0
+sroie,invoice_date,973,0,0,0,0
+sroie,invoice_number,0,0,973,0,0
+sroie,amount_ht,0,0,973,0,0
+sroie,amount_ttc,972,0,1,0,0

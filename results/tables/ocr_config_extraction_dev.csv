@@ -1,0 +1,11 @@
+ocr_config,dataset,n_docs,micro_f1_hybrid,f1_supplier,f1_invoice_date,f1_invoice_number,f1_amount_ht,f1_amount_ttc
+none,invoice_images,30,0.9667,1.0,1.0,1.0,0.9333,0.9
+none,sroie,30,0.6228,0.4333,0.8571,,,0.5882
+gray,invoice_images,30,0.9667,1.0,1.0,1.0,0.9333,0.9
+gray,sroie,30,0.6182,0.4333,0.8364,,,0.6
+otsu,invoice_images,30,0.96,0.9667,0.9667,1.0,0.9333,0.9333
+otsu,sroie,30,0.331,0.1724,0.5116,,,0.3636
+adaptive,invoice_images,30,0.9733,1.0,1.0,1.0,0.9333,0.9333
+adaptive,sroie,30,0.3586,0.2069,0.5,,,0.4186
+full,invoice_images,30,0.9733,1.0,1.0,1.0,0.9333,0.9333
+full,sroie,30,0.5432,0.4,0.7308,,,0.52

@@ -1,0 +1,2 @@
+config,split,dataset,n,cer_mean,cer_median,wer_mean,wer_median,mean_seconds
+gray,test,sroie,347,0.1825,0.107,0.3997,0.3366,1.337
