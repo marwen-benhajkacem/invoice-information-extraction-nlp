@@ -1,9 +1,9 @@
 """
-src/image_preprocessing.py — Prétraitement des images avant l'OCR (OpenCV).
+Prétraitement des images avant l'OCR (OpenCV).
 
 Rôle dans le pipeline :
     Image de facture (numpy array) → image « plus lisible » pour Tesseract.
-    Ce module est un OUTIL TECHNIQUE complémentaire : il n'est pas une
+    Ce module est un outil technique complémentaire : il n'est pas une
     technique TALN, mais il conditionne la qualité du texte que le TALN reçoit.
 
 Notions de base :
@@ -11,7 +11,7 @@ Notions de base :
     - Image RGB : chaque pixel = 3 valeurs (rouge, vert, bleu) entre 0 et 255.
       (OpenCV stocke l'ordre BGR.)
     - Niveaux de gris : 1 valeur par pixel (0 = noir, 255 = blanc).
-    - Binarisation : chaque pixel devient noir OU blanc selon un seuil.
+    - Binarisation : chaque pixel devient noir ou blanc selon un seuil.
     - Tesseract fonctionne mieux sur du texte noir net sur fond blanc uniforme,
       avec des caractères d'environ 20-30 pixels de haut.
 
@@ -23,7 +23,7 @@ Configurations disponibles (comparées dans scripts/run_ocr.py) :
     "full"     : gris + agrandissement si petite image + correction d'inclinaison
                  + Otsu
 
-Toutes les fonctions renvoient une NOUVELLE image : l'original est préservé.
+Toutes les fonctions renvoient une nouvelle image : l'original est préservé.
 """
 
 from __future__ import annotations

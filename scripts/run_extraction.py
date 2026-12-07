@@ -1,5 +1,5 @@
 """
-scripts/run_extraction.py — Applique les méthodes A, B, C au corpus et enregistre les prédictions.
+Applique les méthodes A, B, C au corpus et enregistre les prédictions.
 
 Exécution :
     python -m scripts.run_extraction                       # texte de référence, toutes méthodes
@@ -12,7 +12,7 @@ Sorties  : results/predictions/<source>__<méthode>.jsonl (une prédiction par l
 Sources de texte :
     reference : transcription fournie par le dataset (SROIE : box/ ; invoice
                 images : « OCRed Text » de l'auteur). Expérience 1.
-    ocr_<cfg> : texte produit par NOTRE OCR Tesseract avec le prétraitement <cfg>.
+    ocr_<cfg> : texte produit par notre OCR Tesseract avec le prétraitement <cfg>.
                 Expérience 2 (pipeline complet).
 """
 
@@ -98,7 +98,7 @@ def main() -> None:
     parser.add_argument("--splits", nargs="+", default=None, help="dev validation test")
     parser.add_argument("--datasets", nargs="+", default=None, help="sroie invoice_images")
     parser.add_argument("--limit", type=int, default=None, help="sous-ensemble (développement)")
-    # Options d'ABLATION (on retire une seule composante de la méthode C) :
+    # Options d'ablation (on retire une seule composante de la méthode C) :
     parser.add_argument("--no-rows", action="store_true", help="C sans reconstruction des rangées visuelles")
     parser.add_argument("--threshold", type=float, default=None,
                         help="seuil Levenshtein (1.0 = libellés exacts, c.-à-d. sans Levenshtein)")

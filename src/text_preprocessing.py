@@ -1,9 +1,9 @@
 """
-src/text_preprocessing.py — Nettoyage, filtrage et segmentation du texte.
+Nettoyage, filtrage et segmentation du texte.
 
 Rôle dans le pipeline :
     Texte brut (OCR ou transcription) → objet `PreprocessedDocument` contenant
-    PLUSIEURS représentations, sans jamais perdre l'original :
+    plusieurs représentations, sans jamais perdre l'original :
         1. original_text   : texte tel que reçu
         2. cleaned_text    : Unicode normalisé, caractères de contrôle retirés,
                              espaces réduits — mais casse, ponctuation et
@@ -16,11 +16,11 @@ Rôle dans le pipeline :
 Choix de prétraitement :
     - segmentation (en lignes plutôt qu'en phrases : une facture n'est pas
       de la prose),
-    - filtrage (caractères non imprimables, balises ; PAS les stop words,
+    - filtrage (caractères non imprimables, balises ; pas les stop words,
       ni les nombres, ni les symboles : « HT », « N° », « $ » sont essentiels),
     - normalisation (Unicode NFKC, casse et accents pour la copie de recherche).
 
-Ce qui n'est volontairement PAS fait :
+Ce qui n'est volontairement pas fait :
     - pas de stemming / lemmatisation (« Total » ou un nom de société
       ne doivent pas être modifiés),
     - pas de remplacement global O→0 ou I→1 (les corrections OCR sont
@@ -79,7 +79,7 @@ def clean_text(text: str) -> str:
 
     1. Normalisation Unicode NFKC : unifie les formes équivalentes
        (ligature « ﬁ » → « fi », espace insécable → espace, chiffres pleine
-       chasse → chiffres ASCII). On n'enlève PAS les accents ici.
+       chasse → chiffres ascii). On n'enlève pas les accents ici.
     2. Retours à la ligne Windows/Mac (\\r\\n, \\r) → \\n.
     3. Suppression des caractères de contrôle et des balises HTML/XML.
     4. Tabulations et espaces multiples → un seul espace (par ligne).
@@ -154,7 +154,7 @@ def segment_flat_text(text: str, min_length: int = 200) -> str:
     """
     Re-segmente un texte « à plat » (une seule longue ligne, comme le texte OCR
     fourni avec le dataset d'images) en pseudo-lignes, en insérant un retour à
-    la ligne AVANT chaque mot-clé de section (FLAT_TEXT_SEGMENT_PATTERN).
+    la ligne avant chaque mot-clé de section (FLAT_TEXT_SEGMENT_PATTERN).
 
     N'agit que si le texte a au plus 2 lignes et plus de `min_length`
     caractères : un texte déjà structuré en lignes n'est pas modifié.
@@ -166,7 +166,7 @@ def segment_flat_text(text: str, min_length: int = 200) -> str:
 
 def rebuild_rows(texts: list[str], bboxes: list[tuple[int, int, int, int]]) -> tuple[list[str], list[tuple[int, int, int, int]]]:
     """
-    Reconstruit les RANGÉES VISUELLES d'un document à partir des segments et
+    Reconstruit les rangées visuelles d'un document à partir des segments et
     de leurs coordonnées (transcription SROIE : un segment par zone de texte,
     pas toujours dans l'ordre de lecture).
 

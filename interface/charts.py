@@ -1,10 +1,10 @@
 """
-interface/charts.py — Graphiques interactifs (Altair) de l'application.
+Graphiques interactifs (Altair) de l'application.
 
-Règles suivies : une couleur FIXE par méthode (A bleu, B orange, C aqua),
+Règles suivies : une couleur fixe par méthode (A bleu, B orange, C aqua),
 un seul axe des ordonnées par graphique, grille discrète, info-bulle au survol
 sur chaque barre ou point, valeurs affichées seulement quand c'est utile.
-Les données viennent toujours des tableaux réellement calculés (results/tables).
+Les données viennent toujours des tableaux calculés (results/tables).
 """
 
 from __future__ import annotations
@@ -82,7 +82,7 @@ def stacked(df: pd.DataFrame, x: str, y: str, color: str, domain: list, range_: 
         color=alt.Color(f"{color}:N", scale=alt.Scale(domain=domain, range=range_), title=None),
         tooltip=[alt.Tooltip(x, title=x_title), alt.Tooltip(color, title="Catégorie"), alt.Tooltip(y, title=y_title)],
     )
-    # En horizontal, une hauteur FIXE PAR BARRE (Step) garantit des barres lisibles et toutes les étiquettes.
+    # En horizontal, une hauteur fixe par barre (Step) garantit des barres lisibles et toutes les étiquettes.
     return _style(chart, alt.Step(30) if horizontal else height)
 
 

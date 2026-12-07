@@ -1,5 +1,5 @@
 """
-src/normalization.py — Normalisation des libellés, dates, montants et devises.
+Normalisation des libellés, dates, montants et devises.
 
 Rôle dans le pipeline :
     Après le nettoyage (text_preprocessing) et la tokenisation, on transforme
@@ -11,8 +11,8 @@ Rôle dans le pipeline :
 Aspects traités :
     casse, diacritiques, acronymes/abréviations, dates, nombres.
 
-Principe essentiel : on NE DÉTRUIT JAMAIS la valeur originale. Chaque fonction
-renvoie la valeur normalisée ET conserve la chaîne brute ailleurs (dans les
+Principe essentiel : on ne détruit jamais la valeur originale. Chaque fonction
+renvoie la valeur normalisée et conserve la chaîne brute ailleurs (dans les
 objets « candidats » du regex_extractor).
 
 Pourquoi Decimal et pas float ?
@@ -43,7 +43,7 @@ _NORM_TOKEN = re.compile(r"(?:[^\W\d_]\.\s?){2,}|(?:[^\W_]|[%#])+")
 
 def strip_accents(text: str) -> str:
     """
-    Supprime les diacritiques (é → e, ç → c) pour la RECHERCHE de libellés.
+    Supprime les diacritiques (é → e, ç → c) pour la recherche de libellés.
 
     Technique : décomposition Unicode NFD (« é » = « e » + accent combinant),
     puis suppression des caractères de catégorie « Mn » (marques non espaçantes).
@@ -56,7 +56,7 @@ def strip_accents(text: str) -> str:
 
 def normalize_with_spans(text: str) -> tuple[list[str], list[tuple[int, int]]]:
     """
-    Découpe une ligne en mots NORMALISÉS en gardant, pour chacun, sa position
+    Découpe une ligne en mots normalisés en gardant, pour chacun, sa position
     (début, fin) dans le texte ORIGINAL.
 
     Pourquoi les positions ? Le libellé est reconnu sur la version normalisée
@@ -214,7 +214,7 @@ def normalize_date(raw: str, day_first: Optional[bool] = True) -> NormalizedDate
 # 3. Montants et devises
 # ---------------------------------------------------------------------------
 
-# Symboles / codes de devise reconnus. On ne devine JAMAIS une devise absente.
+# Symboles / codes de devise reconnus. On ne devine jamais une devise absente.
 CURRENCY_SYMBOLS = {
     "€": "EUR", "eur": "EUR", "euro": "EUR", "euros": "EUR",
     "$": "USD", "usd": "USD", "us$": "USD",
@@ -261,12 +261,12 @@ def parse_amount(raw: str, decimal_hint: Optional[str] = None) -> NormalizedAmou
     Règles (dans l'ordre) :
         1. On retire la devise et les espaces internes servant de milliers
            (« 1 205,000 » → « 1205,000 »).
-        2. Si « . » ET « , » sont présents : le DERNIER est le séparateur
+        2. Si « . » et « , » sont présents : le dernier est le séparateur
            décimal (« 1.205,50 » → 1205.50 ; « 1,205.50 » → 1205.50).
         3. Si un seul séparateur est présent :
-             - suivi de exactement 3 chiffres ET répété (« 1,205,000 ») → milliers ;
+             - suivi de exactement 3 chiffres et répété (« 1,205,000 ») → milliers ;
              - suivi de 1, 2 ou 3 chiffres → décimal par défaut ;
-               3 chiffres seuls (« 1,205 ») est AMBIGU (1.205 TND ou 1205 ?) :
+               3 chiffres seuls (« 1,205 ») est ambigu (1.205 TND ou 1205 ?) :
                on utilise `decimal_hint` si fourni, sinon on choisit décimal
                et on l'indique dans `note`.
         4. Aucun séparateur → entier.
@@ -322,7 +322,7 @@ def amounts_equal(a: Optional[Decimal], b: Optional[Decimal], tolerance: Decimal
 
 def normalize_company_name(name: str) -> str:
     """
-    Normalisation légère d'un nom d'entreprise pour l'ÉVALUATION uniquement :
+    Normalisation légère d'un nom d'entreprise pour l'évaluation uniquement :
     majuscules, espaces multiples réduits, ponctuation de bord retirée.
     Les accents et caractères internes sont conservés.
     """

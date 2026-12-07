@@ -1,5 +1,5 @@
 """
-scripts/prepare_annotations.py — Prépare un fichier d'annotation HUMAINE (protocole README.md).
+Prépare un fichier d'annotation humaine (protocole README.md).
 
 Exécution :
     python -m scripts.prepare_annotations --n 50          # 50 tickets SROIE du split validation
@@ -7,12 +7,12 @@ Exécution :
 Pourquoi ? SROIE n'annote ni le numéro de facture/ticket ni le montant HT.
 Ce script crée data/annotations/human_annotations_TODO.csv avec, pour chaque
 document : l'image à consulter, les annotations officielles existantes et les
-SUGGESTIONS de la méthode C (colonnes suggestion_*). Les suggestions NE SONT
-PAS une vérité terrain : l'annotateur doit vérifier sur l'image, remplir les
+suggestions de la méthode C (colonnes suggestion_*). Les suggestions ne sont
+pas une vérité terrain : l'annotateur doit vérifier sur l'image, remplir les
 colonnes <champ> et <champ>_status, puis mettre validated_by_human = oui.
 
 Le fichier rempli doit être renommé human_annotations.csv : il est alors lu
-par scripts/run_evaluation.py pour compléter UNIQUEMENT les champs non annotés.
+par scripts/run_evaluation.py pour compléter uniquement les champs non annotés.
 """
 
 from __future__ import annotations

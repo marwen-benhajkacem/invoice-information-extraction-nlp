@@ -1,4 +1,4 @@
-# Versions réellement installées et testées (Ubuntu 26.04 / WSL, Python 3.14.4, 2026-11-27).
+# Versions testées avec Python 3.14.
 # Le moteur OCR Tesseract s'installe à part : sudo apt install tesseract-ocr tesseract-ocr-eng
 pandas==3.1.1                    # tableaux de résultats, application
 numpy==2.5.5                     # images (matrices de pixels)

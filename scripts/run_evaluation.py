@@ -1,10 +1,10 @@
 """
-scripts/run_evaluation.py — Évaluation des prédictions + réglage du seuil Levenshtein.
+Évaluation des prédictions + réglage du seuil Levenshtein.
 
 Exécution :
     python -m scripts.run_evaluation --tune-threshold        # réglage du seuil sur DEV uniquement
     python -m scripts.run_evaluation --split validation      # évaluer sur validation
-    python -m scripts.run_evaluation --split test            # évaluation FINALE (une seule fois)
+    python -m scripts.run_evaluation --split test            # évaluation finale (une seule fois)
     python -m scripts.run_evaluation --source ocr_gray --split test
 
 Entrées  : results/predictions/<source>__<méthode>.jsonl, data/annotations/references.json
@@ -34,7 +34,7 @@ def load_references() -> dict:
     if not path.exists():
         raise FileNotFoundError("references.json absent : lancez python -m scripts.prepare_corpus")
     refs = json.loads(path.read_text(encoding="utf-8"))
-    # Annotations HUMAINES validées (protocole d'annotation) : elles complètent
+    # Annotations humaines validées (protocole d'annotation) : elles complètent
     # les champs non annotés, sans jamais écraser une annotation officielle.
     human = ANNOTATIONS_DIR / "human_annotations.csv"
     if human.exists():
@@ -139,13 +139,13 @@ def tune_threshold(source: str = "reference") -> float:
     Choisit le seuil de similarité sur l'ensemble DEV uniquement.
 
     Pour chaque seuil, on exécute B et C sur dev et on mesure le micro-F1.
-    Le seuil retenu maximise la MOYENNE des micro-F1 de B et C sur les deux
-    datasets ; en cas d'égalité on garde le seuil le plus STRICT (le plus
+    Le seuil retenu maximise la moyenne des micro-F1 de B et C sur les deux
+    datasets ; en cas d'égalité on garde le seuil le plus strict (le plus
     élevé), pour limiter les faux positifs.
 
     Historique (déclaré dans README.md) : un premier critère
     « micro-F1 de B seul » choisissait 0.60, valeur qui dégradait fortement C
-    sur le dev ; le critère a été changé AVANT toute évaluation sur validation
+    sur le dev ; le critère a été changé avant toute évaluation sur validation
     ou test.
     """
     from scripts.run_extraction import run
@@ -175,7 +175,7 @@ def tune_threshold(source: str = "reference") -> float:
 
 def ocr_config_extraction() -> None:
     """
-    Évaluation EXTRINSÈQUE des prétraitements d'image : F1 de la méthode C
+    Évaluation extrinsèque des prétraitements d'image : F1 de la méthode C
     sur les documents dev OCRisés avec chaque configuration (même sous-ensemble).
     """
     from scripts.run_extraction import run
@@ -205,10 +205,10 @@ def ocr_config_extraction() -> None:
 
 def error_attribution(split: str = "test") -> None:
     """
-    Attribution APPROXIMATIVE des erreurs de la méthode C sur OCR :
-        - si le même champ est CORRECT sur le texte de référence, l'erreur est
+    Attribution approximative des erreurs de la méthode C sur OCR :
+        - si le même champ est correct sur le texte de référence, l'erreur est
           « probablement liée à l'OCR » (le texte lu est différent) ;
-        - s'il est aussi FAUX sur le texte de référence, l'erreur est
+        - s'il est aussi faux sur le texte de référence, l'erreur est
           « liée aux règles / au contexte » (elle existe sans bruit OCR).
     C'est une hypothèse, pas une preuve de causalité.
     """

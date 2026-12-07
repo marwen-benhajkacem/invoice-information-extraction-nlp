@@ -1,12 +1,12 @@
 """
-src/ocr.py — Reconnaissance optique de caractères avec Tesseract.
+Reconnaissance optique de caractères avec Tesseract.
 
 Rôle dans le pipeline :
     image prétraitée → texte (lignes) + mots + coordonnées + confiance OCR.
 
 OCR ≠ extraction d'informations :
     L'OCR (Optical Character Recognition) transforme des pixels en caractères.
-    Il ne sait pas ce qu'est un « montant TTC ». Le TALN intervient APRÈS :
+    Il ne sait pas ce qu'est un « montant TTC ». Le TALN intervient après :
     regex, Levenshtein, contexte (voir src/pipeline.py).
 
 Deux composants à ne pas confondre :

@@ -7,5 +7,5 @@ Package `interface` : l'application Streamlit, découpée en petits modules.
     data.py        chargement des données et résultats (avec cache), lancement d'une analyse
     pages/         une fonction par page
 
-Aucun algorithme TALN n'est écrit ici : tout vient de `src/` (règle du projet).
+Aucun algorithme TALN n'est écrit ici : tout vient de `src/`.
 """

@@ -1,5 +1,5 @@
 """
-interface/pages/erreurs.py — Explorateur des erreurs réellement observées.
+Explorateur des erreurs observées.
 
 Filtres (texte, dataset, méthode, champ, type d'erreur), répartition, origine
 probable (OCR ou règles), liste détaillée et cas commentés.
@@ -17,7 +17,7 @@ from interface.data import read_errors, read_table
 
 TYPES = {"mauvaise_valeur": "Mauvaise valeur", "non_detecte": "Non détecté", "faux_positif_champ_absent": "Faux positif"}
 
-# Cas réellement observés et analysés (README.md).
+# Cas observés et analysés (README.md).
 CASES = [
     ("sroie_X51005444041", "TTC", "TOTAL SAVING 0.00 TOTAL 81.00",
      "Deux libellés sur la même rangée : « total » de « total saving » est relié à 0.00.",

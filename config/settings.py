@@ -1,7 +1,7 @@
 """
-config/settings.py — Chemins et paramètres globaux du projet.
+Chemins et paramètres globaux du projet.
 
-Tous les chemins sont RELATIFS à la racine du projet (calculée à partir de
+Tous les chemins sont relatifs à la racine du projet (calculée à partir de
 l'emplacement de ce fichier) : le projet fonctionne quel que soit le dossier
 où il est copié (Windows, WSL, autre machine).
 """

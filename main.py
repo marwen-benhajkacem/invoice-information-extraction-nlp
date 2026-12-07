@@ -1,5 +1,5 @@
 """
-main.py — Point d'entrée en ligne de commande : analyser UN document.
+Point d'entrée en ligne de commande : analyser un document.
 
 Exemples :
     python main.py --input data/raw/sroie/SROIE2019/test/img/X51005200931.jpg

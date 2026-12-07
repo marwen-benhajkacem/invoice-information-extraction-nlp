@@ -1,6 +1,6 @@
 """
-src/visualization.py — Graphiques du projet (matplotlib), générés UNIQUEMENT à partir
-des tableaux réellement calculés dans results/tables/.
+Graphiques du projet (matplotlib), générés uniquement à partir
+des tableaux calculés dans results/tables/.
 
 Rôle : appelé par scripts/explore_data.py (figures d'exploration) et
 scripts/run_all.py / scripts/make_figures (figures de résultats). Si un tableau

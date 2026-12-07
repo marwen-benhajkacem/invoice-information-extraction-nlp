@@ -1,5 +1,5 @@
 """
-interface/pages/methode.py — Méthode : protocole, formules, score, choix techniques, limites.
+Méthode : protocole, formules, score, choix techniques, limites.
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """
-interface/components.py — Morceaux d'interface réutilisables, écrits en HTML.
+Morceaux d'interface réutilisables, écrits en HTML.
 
 Chaque fonction renvoie (ou affiche) un bloc cohérent avec le thème :
 reçu avec preuves surlignées, fiche d'un champ, frise des étapes, encadré

@@ -1,5 +1,5 @@
 """
-app.py — Point d'entrée de l'application Streamlit (interface de démonstration, en français).
+Point d'entrée de l'application Streamlit (interface de démonstration, en français).
 
 Lancement :
     python -m streamlit run app.py      → http://localhost:8501   (Ctrl+C pour arrêter)

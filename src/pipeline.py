@@ -1,7 +1,7 @@
 """
-src/pipeline.py — Pipeline principal d'extraction des 5 champs (point central du projet).
+Pipeline principal d'extraction des 5 champs (point central du projet).
 
-C'est la SEULE implémentation de l'extraction : elle est appelée par
+C'est la seule implémentation de l'extraction : elle est appelée par
 main.py, scripts/run_extraction.py, l'application Streamlit et les tests.
 
     Document → (lecture / OCR) → texte brut → nettoyage → segmentation en lignes
@@ -11,9 +11,9 @@ main.py, scripts/run_extraction.py, l'application Streamlit et les tests.
 Trois méthodes, conçues pour une comparaison scientifique (une seule
 composante change entre deux méthodes successives) :
 
-    A  "regex"      : regex + libellés EXACTS + règle simple
+    A  "regex"      : regex + libellés exacts + règle simple
                       (premier libellé trouvé, valeur sur la même ligne ou la suivante)
-    B  "regex_lev"  : IDENTIQUE à A, mais libellés reconnus par Levenshtein
+    B  "regex_lev"  : identique à A, mais libellés reconnus par Levenshtein
                       (seuil réglé sur le dev) → mesure l'apport de Levenshtein
     C  "hybrid"     : libellés Levenshtein + analyse du contexte (libellés
                       négatifs, rangées visuelles, position, score) +
@@ -49,7 +49,7 @@ CLIENT_LABEL = re.compile(r"(?i)^\s*(?:client|bill\s+to|buyer|customer)\s*:\s*")
 def _load_tuned_threshold() -> float:
     """
     Seuil de similarité Levenshtein retenu après réglage sur l'ensemble de
-    DÉVELOPPEMENT (scripts/run_evaluation.py --tune-threshold), enregistré dans
+    développement (scripts/run_evaluation.py --tune-threshold), enregistré dans
     config/tuned_params.json. À défaut, valeur par défaut documentée.
     """
     path = PROJECT_ROOT / "config" / "tuned_params.json"
@@ -99,7 +99,7 @@ def make_field(cand: Candidate, method: str, lines: list[Line], status: str = "e
 def _simple_select(field_name: str, lines: list[Line], labels_by_line: dict[int, list[LabelMatch]],
                    candidates: list[Candidate]) -> tuple[Optional[Candidate], Optional[LabelMatch]]:
     """
-    Règle simple : on parcourt les lignes dans l'ordre ; à la PREMIÈRE ligne
+    Règle simple : on parcourt les lignes dans l'ordre ; à la première ligne
     contenant un libellé du champ, on prend le premier candidat situé après
     le libellé sur la même ligne, sinon le premier candidat de la ligne
     suivante. Aucun libellé négatif, aucune position, aucun score.
@@ -154,7 +154,7 @@ def _supplier_label(line: Line, labels_by_line: dict[int, list[LabelMatch]]) -> 
 def _supplier_simple(lines: list[Line], labels_by_line: dict[int, list[LabelMatch]]) -> Optional[Candidate]:
     """
     Règle simple : valeur après un libellé « Supplier / Vendor / Fournisseur… »
-    s'il existe ; sinon la PREMIÈRE ligne non exclue du document.
+    s'il existe ; sinon la première ligne non exclue du document.
     """
     for line in lines:
         best = _supplier_label(line, labels_by_line)
@@ -217,7 +217,7 @@ def _supplier_hybrid(lines: list[Line], labels_by_line: dict[int, list[LabelMatc
 
     1. Libellé explicite en début de ligne (« Seller: », « Fournisseur : »).
        Cas particulier observé : « Seller: » seul puis « Client: A B » →
-       les deux colonnes sont ENTRELACÉES par l'OCR ; le premier nom de société
+       les deux colonnes sont entrelacées par l'OCR ; le premier nom de société
        reconnu par la grammaire COMPANY_NAME_PATTERN après « Client: » est
        celui du vendeur (colonne de gauche).
     2. Sinon, score des 8 premières lignes :
@@ -334,7 +334,7 @@ def _infer_day_first(dates: list[Candidate], default: Optional[bool], currency: 
 def _table_columns(lines: list[Line], labels_by_line: dict[int, list[LabelMatch]],
                    amounts: list[Candidate]) -> dict[int, tuple[str, str]]:
     """
-    Lecture d'un TABLEAU récapitulatif : une ligne d'en-tête contenant des
+    Lecture d'un tableau récapitulatif : une ligne d'en-tête contenant des
     libellés de colonnes (« Net worth  VAT  Gross worth ») suivie (ou
     terminée) par une ligne de montants. Les k derniers en-têtes sont associés,
     dans l'ordre, aux k montants de la ligne de valeurs.
@@ -403,7 +403,7 @@ def extract(text: str, method: str = "hybrid", document_id: str = "document",
         inferred = _infer_day_first(raw_dates, day_first, detect_currency(doc.cleaned_text))
         if inferred != day_first:
             raw_dates = find_dates(lines, day_first=inferred)
-    # Seules les dates VALIDES sont candidates ; les dates ambiguës (jour/mois
+    # Seules les dates valides sont candidates ; les dates ambiguës (jour/mois
     # inversables) sont traitées à part (statut « ambiguous », valeur non inventée).
     dates = [d for d in raw_dates if d.info.get("status") == "valid"]
     amounts = find_amounts(lines)

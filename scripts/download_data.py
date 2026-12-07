@@ -1,22 +1,22 @@
 """
-scripts/download_data.py — Téléchargement des deux datasets Kaggle (sans secret dans le code).
+Téléchargement des deux datasets Kaggle (sans secret dans le code).
 
 Exécution :
     python -m scripts.download_data              # télécharge ce qui manque, puis extrait
     python -m scripts.download_data --force      # re-télécharge les archives
 
 Méthodes, dans l'ordre :
-    1. Téléchargement ANONYME via l'URL publique de l'API Kaggle
+    1. Téléchargement anonyme via l'URL publique de l'API Kaggle
        (https://www.kaggle.com/api/v1/datasets/download/<owner>/<dataset>) :
        fonctionne pour les datasets publics, sans compte (vérifié le 2026-11-27).
     2. Si cela échoue : bibliothèque `kaggle` avec VOS identifiants, à placer
-       dans ~/.kaggle/kaggle.json (chmod 600). Ils ne sont JAMAIS lus ni
+       dans ~/.kaggle/kaggle.json (chmod 600). Ils ne sont jamais lus ni
        stockés par ce script ; c'est la bibliothèque officielle qui les lit.
     3. Méthode manuelle : bouton « Download » sur la page Kaggle, puis copier
        les .zip dans data/raw/_archives/ sous les noms sroie.zip et invoices.zip.
 
 Le fichier de modèle LayoutLM (pytorch_model.bin) inclus dans l'archive SROIE
-n'est PAS extrait : il n'est pas utilisé et un fichier pickle ne doit pas être
+n'est pas extrait : il n'est pas utilisé et un fichier pickle ne doit pas être
 ouvert sans nécessité.
 """
 

@@ -1,5 +1,5 @@
 """
-interface/pages/comparer.py — Les trois méthodes appliquées au même document.
+Les trois méthodes appliquées au même document.
 
 Objectif : voir concrètement ce qu'ajoute Levenshtein (B − A) et ce
 qu'ajoutent le contexte et la validation (C − B).

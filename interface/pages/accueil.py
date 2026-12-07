@@ -1,5 +1,5 @@
 """
-interface/pages/accueil.py — Page d'accueil : le sujet, un vrai ticket analysé, le parcours, le mode d'emploi.
+Page d'accueil : le sujet, un vrai ticket analysé, le parcours, le mode d'emploi.
 """
 
 from __future__ import annotations

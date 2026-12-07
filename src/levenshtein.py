@@ -1,5 +1,5 @@
 """
-src/levenshtein.py — Distances d'édition (partie algorithmique).
+Distances d'édition (partie algorithmique).
 
 Rôle dans le pipeline :
     Ce module fournit les fonctions de comparaison de chaînes utilisées par
@@ -18,7 +18,7 @@ Notions utilisées :
 Entrées : deux séquences (chaînes de caractères ou listes de mots).
 Sorties : un entier (distance) ou un réel entre 0 et 1 (similarité).
 
-Remarque : cette implémentation est volontairement PÉDAGOGIQUE (Python pur,
+Remarque : cette implémentation est volontairement pédagogique (Python pur,
 lisible). Le pipeline peut aussi utiliser RapidFuzz (bibliothèque C++ optimisée)
 qui calcule exactement la même distance de Levenshtein (coût 1 pour chaque
 opération) ; voir `levenshtein_fast` ci-dessous et le test d'équivalence dans
@@ -162,7 +162,7 @@ def normalized_similarity(a: str, b: str) -> float:
 
     Cas particulier : deux chaînes vides sont considérées identiques (1.0).
 
-    Attention : ce n'est PAS une probabilité calibrée ; c'est seulement une
+    Attention : ce n'est pas une probabilité calibrée ; c'est seulement une
     mise à l'échelle de la distance pour pouvoir fixer un seuil commun à des
     libellés de longueurs différentes.
     """
@@ -205,7 +205,7 @@ def error_rate(reference: Sequence[T], hypothesis: Sequence[T]) -> float:
 
 def levenshtein_alignment(a: str, b: str) -> tuple[list[tuple[int, int]], list[tuple[str, str, str]]]:
     """
-    Retrouve UN chemin optimal dans la matrice (« remontée » ou backtrace).
+    Retrouve un chemin optimal dans la matrice (« remontée » ou backtrace).
 
     On part de la case finale D[n][m] et on remonte vers D[0][0] en choisissant,
     à chaque pas, une case voisine qui explique la valeur courante :
@@ -216,7 +216,7 @@ def levenshtein_alignment(a: str, b: str) -> tuple[list[tuple[int, int]], list[t
     Retour :
         path : cases (i, j) du chemin, de (0, 0) à (n, m) — pour les colorer ;
         ops  : opérations dans l'ordre de lecture, ex. ("substitution", "i", "l").
-    Utilisé par le laboratoire de l'application pour EXPLIQUER la distance.
+    Utilisé par le laboratoire de l'application pour expliquer la distance.
     """
     D = levenshtein_matrix(a, b)
     i, j = len(a), len(b)

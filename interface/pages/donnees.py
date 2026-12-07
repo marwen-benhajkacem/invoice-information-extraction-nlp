@@ -1,5 +1,5 @@
 """
-interface/pages/donnees.py — Les deux datasets : fiches, couverture des cinq champs, séparation, exemples.
+Les deux datasets : fiches, couverture des cinq champs, séparation, exemples.
 """
 
 from __future__ import annotations

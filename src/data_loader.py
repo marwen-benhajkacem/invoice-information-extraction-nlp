@@ -1,14 +1,14 @@
 """
-src/data_loader.py — Chargement des datasets réels (SROIE et High-Quality Invoice Images).
+Chargement des datasets réels (SROIE et High-Quality Invoice Images).
 
 Rôle dans le pipeline :
     fichiers bruts de data/raw/ → objets `RawDocument` homogènes :
         identifiant, dataset, chemin image, texte de référence (transcription),
         boîtes englobantes des lignes, annotations officielles.
 
-Ce module NE MODIFIE JAMAIS les fichiers bruts : il les lit seulement.
+Ce module ne modifie jamais les fichiers bruts : il les lit seulement.
 
-Structure réellement observée (voir README.md) :
+Structure observée (voir README.md) :
 
     SROIE (data/raw/sroie/SROIE2019/{train,test}/)
         img/<id>.jpg        image scannée du ticket
@@ -41,11 +41,11 @@ class RawDocument:
     document_id: str
     dataset: str                     # "sroie" ou "invoice_images"
     document_type: str               # "receipt" (ticket) ou "invoice" (facture)
-    split: str                       # split OFFICIEL du dataset (train/test) ou "unspecified"
+    split: str                       # split officiel du dataset (train/test) ou "unspecified"
     image_path: Optional[Path]
     reference_text: Optional[str]    # transcription fournie par le dataset
     line_bboxes: Optional[list[tuple[int, int, int, int]]] = None
-    annotations: dict = field(default_factory=dict)   # annotations OFFICIELLES brutes
+    annotations: dict = field(default_factory=dict)   # annotations officielles brutes
     language: str = "en"
 
 
@@ -106,18 +106,18 @@ def load_sroie(splits: tuple[str, ...] = ("train", "test")) -> Iterator[RawDocum
 
 def load_invoice_images() -> Iterator[RawDocument]:
     """
-    Itère sur les factures ANNOTÉES du dataset « High-Quality Invoice Images for OCR ».
+    Itère sur les factures annotées du dataset « High-Quality Invoice Images for OCR ».
 
     Structure observée (scripts/explore_data.py) :
         batch_1/batch_1/batch1_{1,2,3}.csv   + dossiers batch1_{1,2,3}/ d'images
-        batch_2/batch_2/batch2_{1,2,3}/       images SANS fichier CSV (non annotées)
-        batch_3/batch_1, batch_3/batch_2      COPIES identiques (md5) de batch_1 et batch_2
-        batch_3/batch_3/batch3_{1..5}/        images SANS fichier CSV (non annotées)
+        batch_2/batch_2/batch2_{1,2,3}/       images sans fichier CSV (non annotées)
+        batch_3/batch_1, batch_3/batch_2      copies identiques (md5) de batch_1 et batch_2
+        batch_3/batch_3/batch3_{1..5}/        images sans fichier CSV (non annotées)
 
     Chaque ligne CSV : « File Name », « Json Data » (champs structurés fournis
-    par l'auteur) et « OCRed Text » (texte OCR fourni par l'auteur, SANS retours
-    à la ligne). Ces données sont traitées comme des annotations OFFICIELLES
-    NON VÉRIFIÉES (voir README.md). Les factures sont
+    par l'auteur) et « OCRed Text » (texte OCR fourni par l'auteur, sans retours
+    à la ligne). Ces données sont traitées comme des annotations officielles
+    non vérifiées (voir README.md). Les factures sont
     synthétiques (générées par l'auteur ou sa source à partir d'un gabarit).
     """
     root = INVOICE_IMAGES_DIR / "batch_1" / "batch_1"
@@ -150,7 +150,7 @@ def load_invoice_images() -> Iterator[RawDocument]:
 
 def list_unannotated_invoice_images() -> list[Path]:
     """
-    Images de factures SANS annotation (batch_2 et batch_3/batch_3) : utilisées
+    Images de factures sans annotation (batch_2 et batch_3/batch_3) : utilisées
     uniquement pour tester l'application sur de « nouveaux documents »
     (pas d'évaluation chiffrée possible).
     """

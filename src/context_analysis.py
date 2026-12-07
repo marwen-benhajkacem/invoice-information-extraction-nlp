@@ -1,10 +1,10 @@
 """
-src/context_analysis.py — Lien libellé ↔ valeur et classement des candidats.
+Lien libellé ↔ valeur et classement des candidats.
 
 Rôle dans le pipeline :
     Les regex ont produit des candidats ; fuzzy_matching a trouvé des libellés.
     Ce module répond à la question : « ce montant est-il LE montant TTC ? »
-    en regardant le CONTEXTE de chaque candidat :
+    en regardant le contexte de chaque candidat :
 
         relation au libellé  — même ligne avant la valeur (« TOTAL : 9.00 »),
                                même rangée visuelle à gauche (coordonnées),
@@ -13,10 +13,10 @@ Rôle dans le pipeline :
         position             — haut / bas du document, bloc estimé ;
         cohérence            — HT + TVA ≈ TTC, valeur répétée.
 
-Le score est une SOMME PONDÉRÉE INTERPRÉTABLE (poids ci-dessous, documentés
-dans README.md). Ce n'est PAS une probabilité : un score de 4 ne
+Le score est une somme pondérée interprétable (poids ci-dessous, documentés
+dans README.md). Ce n'est pas une probabilité : un score de 4 ne
 signifie pas « 4 fois plus sûr » qu'un score de 1, il sert uniquement à
-CLASSER les candidats d'un même document.
+classer les candidats d'un même document.
 """
 
 from __future__ import annotations
@@ -130,7 +130,7 @@ def find_links(cand: Candidate, field_name: str, lines: list[Line],
         for other in lines[max(0, cand.line_index - 4): cand.line_index + 4]:
             if other.index == cand.line_index or not same_row(other, line):
                 continue
-            if other.bbox[2] > line.bbox[0] + 5:  # le libellé doit être À GAUCHE
+            if other.bbox[2] > line.bbox[0] + 5:  # le libellé doit être À gauche
                 continue
             for m in labels_by_line.get(other.index, []):
                 if m.field in wanted:
@@ -159,7 +159,7 @@ def score_with_links(cand: Candidate, field_name: str, links: list[LabelLink]) -
     """
     Score d'un candidat à partir de ses libellés liés.
 
-    Règle importante : si un libellé NÉGATIF lié au candidat est au moins
+    Règle importante : si un libellé négatif lié au candidat est au moins
     aussi long que le meilleur libellé positif (« total qty » contient
     « total »), le négatif l'emporte et le candidat est pénalisé.
     """
@@ -176,7 +176,7 @@ def score_with_links(cand: Candidate, field_name: str, links: list[LabelLink]) -
         kind = "exact" if best.label.exact else f"Levenshtein d={best.label.distance}"
         sc.reasons.append(f"libellé « {best.label.label} » ({kind}, {best.relation}) : +{sc.score:.2f}")
     for neg in negatives:
-        # Un libellé négatif CONTENU dans un libellé positif plus long ne compte pas :
+        # Un libellé négatif contenu dans un libellé positif plus long ne compte pas :
         # « gst » (négatif pour le TTC) à l'intérieur de « total incl gst ».
         if any(p.line_index == neg.line_index and p.label.word_start <= neg.label.word_start
                and neg.label.word_end <= p.label.word_end
@@ -198,7 +198,7 @@ def rank(scored: list[ScoredCandidate]) -> tuple[Optional[ScoredCandidate], list
     Trie les candidats par score décroissant.
 
     Retour : (meilleur ou None, liste triée, ambiguïté).
-    Ambiguïté : le 2e candidat a une VALEUR différente et un score à moins de
+    Ambiguïté : le 2e candidat a une valeur différente et un score à moins de
     AMBIGUITY_MARGIN du premier.
     """
     valid = sorted([s for s in scored if s.score > 0], key=lambda s: s.score, reverse=True)

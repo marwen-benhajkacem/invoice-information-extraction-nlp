@@ -1,5 +1,5 @@
 """
-src/validation.py — Validation et cohérence des informations extraites.
+Validation et cohérence des informations extraites.
 
 Rôle dans le pipeline (avant-dernière étape) :
     résultat d'extraction → liste d'avertissements (jamais de correction silencieuse).

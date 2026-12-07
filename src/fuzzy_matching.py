@@ -1,5 +1,5 @@
 """
-src/fuzzy_matching.py — Reconnaissance des libellés (exacte ou approximative).
+Reconnaissance des libellés (exacte ou approximative).
 
 Application de la distance de Levenshtein.
 
@@ -14,12 +14,12 @@ Rôle dans le pipeline :
     Exemple : « totai » vs « total » → distance 1, similarité 1 - 1/5 = 0.80.
 
 Garde-fous contre les correspondances trop permissives :
-    1. Les libellés COURTS (< MIN_FUZZY_LENGTH caractères, ex. « tax », « date »,
+    1. Les libellés courts (< MIN_FUZZY_LENGTH caractères, ex. « tax », « date »,
        « ht ») ne sont reconnus qu'à l'identique : à 1 erreur près, « tax »
        ressemble à « fax », « date » à « data »…
-    2. Les termes DISCRIMINANTS (« ht », « ttc », « incl », « excl »…) doivent
+    2. Les termes discriminants (« ht », « ttc », « incl », « excl »…) doivent
        être identiques : on ne confond jamais HT et TTC, ni incl et excl.
-    3. On compare des N-grammes ayant le MÊME nombre de mots que le libellé.
+    3. On compare des N-grammes ayant le même nombre de mots que le libellé.
 
 Sortie : liste de `LabelMatch` (champ, libellé attendu, texte observé,
 distance, similarité, position des mots dans la ligne).
@@ -71,7 +71,7 @@ def _labels_by_length() -> dict[int, list[tuple[str, str]]]:
 
 def _discriminants_ok(observed_words: list[str], label_words: list[str]) -> bool:
     """
-    Les mots DISCRIMINANTS (« ht », « ttc », « incl », « excl »…) ne tolèrent
+    Les mots discriminants (« ht », « ttc », « incl », « excl »…) ne tolèrent
     aucune erreur :
       - à nombre de mots égal, chaque mot discriminant doit être identique à la
         même position ;

@@ -1,5 +1,5 @@
 """
-scripts/explore_data.py — Exploration des datasets bruts (statistiques + figures).
+Exploration des datasets bruts (statistiques + figures).
 
 Exécution :
     python -m scripts.explore_data

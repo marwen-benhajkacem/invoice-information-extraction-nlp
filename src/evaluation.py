@@ -1,5 +1,5 @@
 """
-src/evaluation.py — Évaluation des extractions (précision, rappel, F1) et de l'OCR (CER, WER).
+Évaluation des extractions (précision, rappel, F1) et de l'OCR (CER, WER).
 
 Rôle dans le pipeline :
     prédictions (sortie de pipeline.extract) + références (annotations) →
@@ -15,12 +15,12 @@ Protocole (documenté dans README.md) — pour chaque document et champ :
     "absent"                 non nulle         FP
     "absent"                 nulle             (vrai négatif, non compté)
     "not_annotated",
-    "illegible", "ambiguous" —                 EXCLU (non évaluable)
+    "illegible", "ambiguous" —                 exclu (non évaluable)
 
     Precision = TP / (TP + FP)      Recall = TP / (TP + FN)
     F1 = 2·P·R / (P + R)            (0 si dénominateur nul)
 
-Un champ NON ANNOTÉ n'est JAMAIS considéré comme absent : il est exclu, et le
+Un champ non annoté n'est jamais considéré comme absent : il est exclu, et le
 nombre de références évaluées est toujours publié à côté des scores.
 """
 
@@ -67,7 +67,7 @@ def match_supplier(pred: str, ref: str) -> bool:
 
 def match_supplier_approx(pred: str, ref: str, threshold: float = 0.9) -> bool:
     """
-    Correspondance APPROXIMATIVE (complémentaire, rapportée séparément) :
+    Correspondance approximative (complémentaire, rapportée séparément) :
     similarité de Levenshtein normalisée ≥ threshold (0.9 = au plus 1 erreur
     pour 10 caractères). Seuil volontairement strict.
     """
@@ -81,7 +81,7 @@ def match_date(pred: str, ref: str) -> bool:
 
 def match_invoice_number(pred: str, ref: str) -> bool:
     """
-    Numéro de facture : comparaison de chaînes (PAS d'entiers : les zéros
+    Numéro de facture : comparaison de chaînes (pas d'entiers : les zéros
     initiaux comptent). On ignore seulement les espaces et la casse.
     """
     return "".join(str(pred).split()).upper() == "".join(str(ref).split()).upper()

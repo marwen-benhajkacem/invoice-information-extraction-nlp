@@ -1,5 +1,5 @@
 """
-interface/pages/analyse.py — Analyse guidée d'un document, étape par étape.
+Analyse guidée d'un document, étape par étape.
 
 1. On choisit un document (dataset, fichier chargé ou texte collé) et une méthode.
 2. On voit les cinq fiches de résultat et le ticket avec ses preuves surlignées.

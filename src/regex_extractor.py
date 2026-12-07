@@ -1,5 +1,5 @@
 """
-src/regex_extractor.py — Détection des CANDIDATS par expressions régulières.
+Détection des candidats par expressions régulières.
 
 Rôle dans le pipeline :
     lignes prétraitées → listes de candidats (dates, montants, références,
@@ -8,7 +8,7 @@ Rôle dans le pipeline :
         - sa valeur normalisée (ISO, Decimal…),
         - sa position (indice de ligne, début/fin dans la ligne).
 
-    Les regex DÉTECTENT ; elles ne CHOISISSENT pas. Une facture contient
+    Les regex détectent ; elles ne choisissent pas. Une facture contient
     plusieurs dates (facture, échéance…) et plusieurs montants (articles,
     sous-total, TVA, total, espèces rendues…). Le choix est fait ensuite par
     src/context_analysis.py à partir des libellés et du contexte.
@@ -105,7 +105,7 @@ def find_amounts(lines: list[Line], decimal_hint: Optional[str] = None) -> list[
 
 def reference_after(text: str, start: int) -> Optional[tuple[str, int, int]]:
     """
-    Cherche une référence (ex. « 01-145995 ») juste APRÈS une position donnée
+    Cherche une référence (ex. « 01-145995 ») juste après une position donnée
     (la fin d'un libellé « Invoice No »). Renvoie (valeur, début, fin) ou None.
     """
     m = VALUE_AFTER_LABEL.match(text[start:])
@@ -158,7 +158,7 @@ def supplier_line_features(line: Line) -> dict:
 
 def is_continuation_line(text: str) -> bool:
     """
-    Vrai si une ligne n'est composée QUE d'une forme juridique ou d'un mot de
+    Vrai si une ligne n'est composée que d'une forme juridique ou d'un mot de
     commerce qui prolonge le nom de l'entreprise de la ligne voisine
     (ex. « TSH POWER HARDWARE » puis « TRADING », ou « PASARAYA ... » puis « SDN BHD »).
     """

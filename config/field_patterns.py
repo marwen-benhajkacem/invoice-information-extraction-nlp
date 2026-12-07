@@ -1,12 +1,12 @@
 """
-config/field_patterns.py — Motifs regex et dictionnaire de libellés (centralisés).
+Motifs regex et dictionnaire de libellés (centralisés).
 
 Expressions régulières : tous les motifs sont ici, pour
 pouvoir les lire, les tester (tests/test_regex_extractor.py) et les modifier
 sans toucher au code d'extraction.
 
 Les motifs ont été ajustés en observant les documents de l'ensemble de
-DÉVELOPPEMENT (SROIE train + lot de développement du dataset d'images), jamais
+développement (SROIE train + lot de développement du dataset d'images), jamais
 ceux de test.
 
 Rappel de syntaxe :
@@ -35,7 +35,7 @@ DATE_PATTERNS: dict[str, re.Pattern] = {
     # l'OCR produit souvent « 25/12/ 2018 »).
     # (?P<sep>[/.\-]) capture le 1er séparateur et (?P=sep) — l'équivalent nommé
     # de la référence arrière \1 — exige que le 2e séparateur soit le
-    # MÊME : « 25/12/2018 » est accepté, le code produit « FZ02 - 6/54 » non.
+    # même : « 25/12/2018 » est accepté, le code produit « FZ02 - 6/54 » non.
     # (?<![\w/.\-]) : la date ne doit pas être collée à une lettre (« HC03-7-15 »).
     # Les deux premiers nombres sont volontairement génériques ([0-3]?\d) : la regex
     # ne sait pas si c'est JJ/MM ou MM/JJ ; c'est normalize_date qui tranche
@@ -51,9 +51,9 @@ DATE_PATTERNS: dict[str, re.Pattern] = {
 # 2. Montants
 # ---------------------------------------------------------------------------
 # Un montant = partie entière (éventuellement groupée par milliers avec ,  .  ou espace)
-# + partie décimale OBLIGATOIRE de 2 ou 3 chiffres.
+# + partie décimale obligatoire de 2 ou 3 chiffres.
 # Exiger les décimales évite de prendre des quantités (« 2 »), des numéros
-# de téléphone ou des codes pour des montants : c'est un choix de PRÉCISION,
+# de téléphone ou des codes pour des montants : c'est un choix de précision,
 # au prix de quelques faux négatifs (montants entiers « RM 10 »).
 AMOUNT_PATTERN = re.compile(
     r"(?<![\d.,])"                                   # pas de chiffre juste avant
@@ -73,7 +73,7 @@ REFERENCE_VALUE = r"(?P<ref>(?=[A-Za-z0-9\-/._]*\d)[A-Za-z0-9][A-Za-z0-9\-/._]{1
 
 # Libellé + séparateur optionnel + valeur sur la même ligne.
 # Le libellé lui-même est reconnu à part (exact ou Levenshtein) ; ce motif
-# sert à capturer la valeur APRÈS la position du libellé.
+# sert à capturer la valeur après la position du libellé.
 # « ° » / « º » : reste de « N° » quand le libellé reconnu s'arrête à « N ».
 VALUE_AFTER_LABEL = re.compile(r"^\s*(?:[:#.\-°º]|no\.?|n°|num(?:ber)?\.?)?\s*[:#]?\s*" + REFERENCE_VALUE,
                                re.IGNORECASE)
@@ -103,9 +103,9 @@ NOT_SUPPLIER_PATTERN = re.compile(
 )
 
 # ---------------------------------------------------------------------------
-# 5. Dictionnaire de libellés (pour la correspondance exacte ET Levenshtein)
+# 5. Dictionnaire de libellés (pour la correspondance exacte et Levenshtein)
 # ---------------------------------------------------------------------------
-# Écrits sous forme NORMALISÉE (src.normalization.normalize_label : minuscules,
+# Écrits sous forme normalisée (src.normalization.normalize_label : minuscules,
 # sans accents, ponctuation → espace). Adapté aux langues observées :
 # anglais (SROIE, Malaisie ; dataset d'images) + français.
 FIELD_LABELS: dict[str, list[str]] = {
@@ -118,13 +118,13 @@ FIELD_LABELS: dict[str, list[str]] = {
                        "inv no", "numero de facture", "n facture", "facture n", "reference facture",
                        "bill no", "receipt no", "receipt #", "doc no", "document no", "cash bill no",
                        "tax invoice no", "no facture"],
-    # Montant HORS TAXES
+    # Montant hors taxes
     "amount_ht": ["total ht", "montant ht", "hors taxes", "total hors taxes", "sous total",
                   "subtotal", "sub total", "total excluding tax", "amount excluding tax",
                   "total excl gst", "total excluding gst", "total excl tax", "net amount",
                   "total sales excluding gst", "total amount excluding gst",
                   "sales excl gst", "net worth"],
-    # Montant TOUTES TAXES COMPRISES
+    # Montant toutes taxes comprises
     "amount_ttc": ["total ttc", "montant ttc", "toutes taxes comprises", "total including tax",
                    "total including gst", "total incl gst", "total inclusive gst", "total incl tax",
                    "grand total", "total amount", "total sales inclusive gst", "nett total",
@@ -136,7 +136,7 @@ FIELD_LABELS: dict[str, list[str]] = {
             "6% gst", "gst summary"],
 }
 
-# Libellés qui ressemblent à un total mais n'en sont PAS (à exclure).
+# Libellés qui ressemblent à un total mais n'en sont pas (à exclure).
 NEGATIVE_LABELS: dict[str, list[str]] = {
     "amount_ttc": ["change", "cash", "tender", "paid", "rounding", "round adj", "rounding adjustment",
                    "balance", "discount", "gst", "tax", "qty", "total qty", "total quantity",
@@ -148,7 +148,7 @@ NEGATIVE_LABELS: dict[str, list[str]] = {
                        "member no", "card no", "terminal", "cashier", "fax no", "telephone"],
 }
 
-# Termes DISCRIMINANTS : deux libellés proches orthographiquement mais de sens
+# Termes discriminants : deux libellés proches orthographiquement mais de sens
 # opposé ne doivent jamais être confondus (« total ht » / « total ttc »,
 # « incl » / « excl »). Le fuzzy matching exige que ces mots soient
 # reconnus avec au plus 0 erreur (voir src/fuzzy_matching.py).
@@ -159,8 +159,8 @@ DISCRIMINANT_TERMS = {"ht", "ttc", "excl", "incl", "excluding", "including", "in
 # ---------------------------------------------------------------------------
 # 6. Segmentation des textes « à plat » (sans retours à la ligne)
 # ---------------------------------------------------------------------------
-# Le texte OCR fourni avec le dataset d'images est sur UNE seule ligne. On le
-# re-segmente en pseudo-lignes en insérant un retour à la ligne AVANT ces
+# Le texte OCR fourni avec le dataset d'images est sur une seule ligne. On le
+# re-segmente en pseudo-lignes en insérant un retour à la ligne avant ces
 # mots-clés de section (observés sur le dev), ce qui rend possible la
 # recherche « libellé → valeur » par ligne. Insensible à la casse.
 FLAT_TEXT_SEGMENT_PATTERN = re.compile(

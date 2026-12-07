@@ -1,5 +1,5 @@
 """
-src/document_reader.py — Lecture des documents (image, PDF, texte).
+Lecture des documents (image, PDF, texte).
 
 Rôle dans le pipeline (première étape) :
     chemin ou octets d'un fichier → `DocumentContent` :

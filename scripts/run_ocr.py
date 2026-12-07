@@ -1,5 +1,5 @@
 """
-scripts/run_ocr.py — OCR Tesseract des images du corpus (+ comparaison des prétraitements).
+OCR Tesseract des images du corpus (+ comparaison des prétraitements).
 
 Exécution :
     python -m scripts.run_ocr --compare-configs 30         # compare les 5 prétraitements sur 30 docs DEV / dataset
@@ -15,7 +15,7 @@ Sorties  :
 CER / WER : calculés uniquement pour SROIE, dont la transcription officielle
 sert de référence. Les segments SROIE sont réordonnés en rangées visuelles
 (même algorithme que le pipeline) pour comparer des textes lus dans le même
-ordre ; le résultat reste une APPROXIMATION (l'ordre de lecture de Tesseract
+ordre ; le résultat reste une approximation (l'ordre de lecture de Tesseract
 peut différer). Pour le dataset d'images, le texte fourni par l'auteur est
 lui-même un OCR : ce n'est pas une vérité terrain, aucun CER n'est calculé.
 """

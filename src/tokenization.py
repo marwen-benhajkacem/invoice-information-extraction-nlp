@@ -1,8 +1,8 @@
 """
-src/tokenization.py — Tokenisation adaptée aux documents financiers.
+Tokenisation adaptée aux documents financiers.
 
 Rôle dans le pipeline :
-    Découpe une ligne de texte en tokens SANS casser les chaînes structurées
+    Découpe une ligne de texte en tokens sans casser les chaînes structurées
     (dates, montants, numéros de facture, e-mails, abréviations à points).
     Les tokens servent à :
         - construire les N-grammes de mots comparés aux libellés (fuzzy_matching),
@@ -12,12 +12,12 @@ Rôle dans le pipeline :
 Pourquoi une tokenisation par regex :
     La tokenisation « par espaces » ou « par ponctuation » casse
     « 01/02/2026 » en 3 morceaux et « 1,205.50 » en 2. On utilise donc une
-    tokenisation PAR EXPRESSIONS RÉGULIÈRES : une disjonction ordonnée de
+    tokenisation par expressions régulières : une disjonction ordonnée de
     motifs, du plus spécifique au plus général. re.finditer essaie les
     alternatives dans l'ordre à chaque position.
 
-Pourquoi pas NLTK / BPE ?
-    - word_tokenize de NLTK est entraîné sur de la prose anglaise et découpe
+Pourquoi pas nltk / BPE ?
+    - word_tokenize de nltk est entraîné sur de la prose anglaise et découpe
       « RM9.00 » ou « INV-2018/045 » de façon imprévisible.
     - BPE (sous-mots) découperait les numéros de facture en fragments appris
       statistiquement : utile pour un modèle neuronal, nuisible ici.
@@ -29,7 +29,7 @@ import re
 from dataclasses import dataclass
 
 # Chaque alternative a un nom (groupe nommé) → le type du token.
-# L'ORDRE est important : la première alternative qui correspond gagne.
+# L'ordre est important : la première alternative qui correspond gagne.
 TOKEN_PATTERN = re.compile(
     r"""
     (?P<EMAIL>[\w.+-]+@[\w-]+\.[\w.]+)                         # contact@entreprise.com
@@ -64,7 +64,7 @@ def tokenize(text: str) -> list[Token]:
 
     Exemple :
         tokenize("TOTAL RM 1,205.50") →
-            [WORD 'TOTAL', WORD 'RM', AMOUNT '1,205.50']
+            [word 'TOTAL', word 'RM', AMOUNT '1,205.50']
     """
     return [Token(m.group(), m.lastgroup or "?", m.start(), m.end())
             for m in TOKEN_PATTERN.finditer(text)]
@@ -89,7 +89,7 @@ def word_ngrams(words: list[str], n_min: int = 1, n_max: int = 4) -> list[tuple[
         (0,1,'total'), (1,2,'amount'), (2,3,'due'), (0,2,'total amount'), (1,3,'amount due')
 
     Remarque : il s'agit ici d'énumérer des séquences contiguës pour les
-    comparer à des libellés composés, PAS d'un modèle de langue probabiliste.
+    comparer à des libellés composés, pas d'un modèle de langue probabiliste.
     """
     grams = []
     for n in range(n_min, n_max + 1):

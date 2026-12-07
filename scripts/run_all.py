@@ -1,5 +1,5 @@
 """
-scripts/run_all.py — Enchaîne toutes les étapes du projet.
+Enchaîne toutes les étapes du projet.
 
 Exécution :
     python -m scripts.run_all                 # tout (OCR compris si Tesseract est installé)
@@ -9,7 +9,7 @@ Exécution :
 Étapes : vérification des données → exploration → corpus → OCR → extraction →
 évaluation (validation puis test) → figures. Les résultats OCR déjà calculés
 sont réutilisés (cache). Les données brutes ne sont jamais modifiées.
-Le seuil Levenshtein N'EST PAS re-réglé ici (config/tuned_params.json, réglé
+Le seuil Levenshtein N'est pas re-réglé ici (config/tuned_params.json, réglé
 sur dev) ; pour le régler : python -m scripts.run_evaluation --tune-threshold --source ocr_gray
 """
 

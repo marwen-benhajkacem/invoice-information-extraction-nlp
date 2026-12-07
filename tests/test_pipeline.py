@@ -3,7 +3,7 @@ Tests d'intégration du pipeline.
 
 1. Exemples artificiels courts (autorisés pour tester des fonctions isolées) :
    ils vérifient le comportement des méthodes A / B / C.
-2. Documents RÉELS des datasets (si data/raw est présent) : lecture, extraction,
+2. Documents réels des datasets (si data/raw est présent) : lecture, extraction,
    export JSON — ces tests sont ignorés (skip) si les données n'ont pas été téléchargées.
 """
 

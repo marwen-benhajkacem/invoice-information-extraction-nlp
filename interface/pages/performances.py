@@ -1,5 +1,5 @@
 """
-interface/pages/performances.py — Tableau de bord des performances (chiffres réellement calculés).
+Tableau de bord des performances (chiffres calculés).
 
 Toutes les valeurs sont lues dans results/tables/ ; les phrases d'interprétation
 sont construites à partir de ces valeurs (rien n'est écrit « en dur »).

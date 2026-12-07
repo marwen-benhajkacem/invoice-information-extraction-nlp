@@ -1,7 +1,7 @@
 """
-interface/theme.py — Identité visuelle de l'application : « l'établi de lecture des reçus ».
+Identité visuelle de l'application : « l'établi de lecture des reçus ».
 
-Idée : un document financier est d'abord un TICKET imprimé (papier thermique,
+Idée : un document financier est d'abord un ticket imprimé (papier thermique,
 police à chasse fixe). L'application le montre ainsi, surligne les lignes qui
 servent de preuve et accroche une étiquette (TTC, Date…) dans la marge.
 

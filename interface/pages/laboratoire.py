@@ -1,5 +1,5 @@
 """
-interface/pages/laboratoire.py — Laboratoire TALN : manipuler les techniques du projet.
+Laboratoire TALN : manipuler les techniques du projet.
 
     Levenshtein  : matrice de programmation dynamique, chemin optimal, opérations, décision du système
     Regex        : tester les motifs du projet sur un texte, voir les correspondances surlignées
@@ -25,7 +25,7 @@ from src.normalization import normalize_date, normalize_label, parse_amount
 from src.pipeline import TUNED_THRESHOLD
 from src.tokenization import tokenize, whitespace_tokenize
 
-# Paires réellement rencontrées dans le projet (OCR, transcriptions).
+# Paires rencontrées dans le projet (OCR, transcriptions).
 PRESETS = {
     "TOTAI → TOTAL": ("totai incl gst", "total incl gst"),
     "lnvoice → invoice": ("lnvoice no", "invoice no"),

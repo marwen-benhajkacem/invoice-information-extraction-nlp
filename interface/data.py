@@ -1,9 +1,9 @@
 """
-interface/data.py — Accès aux données et aux résultats pour l'application.
+Accès aux données et aux résultats pour l'application.
 
 - Lecture (avec cache Streamlit) du corpus, des références et des tableaux de results/.
 - Obtention du texte d'un document : transcription, fichier texte, PDF numérique ou OCR.
-- Lancement d'une analyse : appelle UNIQUEMENT src.pipeline.extract (aucun algorithme ici).
+- Lancement d'une analyse : appelle uniquement src.pipeline.extract (aucun algorithme ici).
 
 Les fichiers chargés par l'utilisateur restent en mémoire : rien n'est écrit sur le disque.
 """

@@ -1,5 +1,5 @@
 """
-scripts/prepare_corpus.py — Construction du corpus, des références et des splits.
+Construction du corpus, des références et des splits.
 
 Exécution :
     python -m scripts.prepare_corpus
@@ -17,8 +17,8 @@ README.md) :
     SROIE  company → supplier       (présent, annoté)
            date    → invoice_date   (date du ticket, normalisée ISO JJ/MM)
            total   → amount_ttc     (montant total payé, taxes comprises ; cf. limites)
-           —       → invoice_number : NON ANNOTÉ (le n° de ticket n'est pas annoté)
-           —       → amount_ht      : NON ANNOTÉ
+           —       → invoice_number : non annoté (le n° de ticket n'est pas annoté)
+           —       → amount_ht      : non annoté
            address : ignoré (une adresse n'est pas un fournisseur)
 
     Invoice images : voir map_invoice_images() — champs fournis par l'auteur
@@ -95,12 +95,12 @@ def map_invoice_images(doc: RawDocument) -> dict[str, dict]:
     Clés observées : invoice.{seller_name, client_name, invoice_number,
     invoice_date, due_date, ...}, subtotal.{tax, discount, total}, items[...].
 
-        seller_name    → supplier        (le VENDEUR, pas client_name)
+        seller_name    → supplier        (le vendeur, pas client_name)
         invoice_number → invoice_number  (chaîne, zéros initiaux conservés)
         invoice_date   → invoice_date    (format MM/JJ/AAAA observé : jours > 12
                                           en 2e position ; convention US)
         subtotal.total → amount_ttc      (= « Gross worth » du tableau récapitulatif)
-        total − tax    → amount_ht       (= « Net worth » : référence DÉRIVÉE des
+        total − tax    → amount_ht       (= « Net worth » : référence dérivée des
                                           champs de l'auteur, statut source « derived »)
     """
     a = doc.annotations or {}
@@ -142,7 +142,7 @@ def assign_splits(docs: list[RawDocument]) -> dict[str, str]:
                 20 % « validation ».
         Invoice images : 70 % dev / 15 % validation / 15 % test, en regroupant
                 les documents par LOT (batch) n'est pas pertinent ici ; on
-                regroupe les DOUBLONS de texte pour qu'ils tombent dans le même split.
+                regroupe les doublons de texte pour qu'ils tombent dans le même split.
     """
     rng = random.Random(RANDOM_SEED)
     splits: dict[str, str] = {}
