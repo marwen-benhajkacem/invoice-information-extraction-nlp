@@ -94,3 +94,7 @@ results/             tableaux et figures des expériences
 - L'OCR des tickets réels reste la principale source d'erreur.
 - Numéro et HT ne sont pas évalués sur des documents réels, faute d'annotations.
 - Les règles visent surtout des libellés anglais et français ; les poids du score de contexte sont fixés à la main.
+
+## Auteurs
+
+Projet réalisé en binôme par Marwen Ben Haj Kacem et Farah Baaziz, dans le cadre du Mastère Professionnel en Science des Données (ISIMA Mahdia).
